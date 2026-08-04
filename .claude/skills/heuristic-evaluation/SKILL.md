@@ -1,0 +1,183 @@
+---
+name: heuristic-evaluation
+description: Perform a heuristic evaluation of an attached UI image (web dashboard, mobile screen, or wireframe/mockup) using Nielsen's 10 heuristics and WCAG 2.2, then generate a structured improvement report and save it to the repo. Use when the user attaches a screenshot/mockup and asks for a heuristic review, UX audit, or design evaluation.
+---
+
+# Skill: heuristic-evaluation
+
+Perform a heuristic evaluation of an attached UI image (web dashboard, mobile screen, or wireframe/mockup) and generate a structured improvement report.
+
+---
+
+## Trigger
+
+Invoked when the user runs `/heuristic-evaluation` or attaches an image and asks for a heuristic review, UX audit, or design evaluation.
+
+---
+
+## Step-by-step instructions
+
+### 1. Analyse the image
+
+Carefully examine the attached image across two frameworks simultaneously:
+
+**A. Nielsen's 10 Usability Heuristics**
+1. Visibility of system status
+2. Match between system and the real world
+3. User control and freedom
+4. Consistency and standards
+5. Error prevention
+6. Recognition rather than recall
+7. Flexibility and efficiency of use
+8. Aesthetic and minimalist design
+9. Help users recognize, diagnose, and recover from errors
+10. Help and documentation
+
+**B. WCAG 2.2 Accessibility Guidelines** (key dimensions)
+- Perceivable: text contrast, alt text presence, visual cues not solely color-dependent
+- Operable: keyboard-navigable targets, focus indicators, touch target sizes (≥44×44px mobile)
+- Understandable: clear labels, predictable interactions, error identification
+- Robust: consistent component patterns, use of semantic structure
+
+Also note:
+- **Missing scope**: features or flows absent from the design that are expected for the product type
+- **Modern UX gaps**: patterns that are outdated versus current design standards (2024–2025)
+- **Icon usage**: whether existing icons match Lucide icons (https://lucide.dev/icons/) semantically; suggest the correct Lucide icon name where icons are missing or wrong
+
+---
+
+### 2. Classify each finding
+
+Assign every finding a severity:
+
+| Severity | Meaning |
+|---|---|
+| 🔴 Critical | Blocks task completion or causes data loss / accessibility failure |
+| 🟠 High | Significantly degrades usability or violates core WCAG criterion |
+| 🟡 Medium | Noticeable friction; workaround exists but impairs experience |
+| 🔵 Low | Polish / nice-to-have; minimal user impact |
+
+---
+
+### 3. Generate the report
+
+Output **one markdown document** with the structure below. Use raw HTML only for the styled header block; the rest of the report is standard markdown.
+
+````markdown
+<div style="background-color:#1a7a4a;color:#ffffff;padding:24px 32px;border-radius:8px 8px 0 0;margin-bottom:0;">
+  <h1 style="margin:0;font-size:1.6rem;font-weight:700;letter-spacing:0.01em;">🔍 Heuristic Evaluation Report</h1>
+  <p style="margin:6px 0 0;opacity:0.85;font-size:0.95rem;">{Image/screen name or description} — {date}</p>
+</div>
+
+---
+
+## Executive Summary
+
+> One paragraph: what this screen is trying to do, overall quality assessment, and the top 1–2 most critical issues.
+
+**Total findings:** X (🔴 Critical: N | 🟠 High: N | 🟡 Medium: N | 🔵 Low: N)
+
+---
+
+## Finding Details
+
+### 🔴 Critical
+
+#### [C1] {Short finding title}
+- **Heuristic / Principle:** Nielsen #N — {name} / WCAG {criterion}
+- **Lucide icon suggestion:** `{icon-name}` — [view](https://lucide.dev/icons/{icon-name})
+- **Observation:** What is wrong and where on the screen.
+- **Impact:** Who is affected and how severely.
+- **Recommendation:** Specific, actionable fix with modern pattern reference (e.g., "Use a persistent toast with undo action per Material Design 3 snackbar pattern").
+
+---
+
+### 🟠 High
+
+#### [H1] {Short finding title}
+...
+
+---
+
+### 🟡 Medium
+
+#### [M1] {Short finding title}
+...
+
+---
+
+### 🔵 Low
+
+#### [L1] {Short finding title}
+...
+
+---
+
+## Missing Scope
+
+List features, flows, or states absent from the design but expected for this product type:
+
+| # | Missing Feature / Flow | Why It Matters | Priority |
+|---|---|---|---|
+| 1 | {feature} | {reason} | 🔴/🟠/🟡/🔵 |
+
+---
+
+## Modern UX Improvements
+
+Suggest upgrades to bring the design in line with 2024–2025 best practices:
+
+| # | Area | Current Approach | Modern Alternative | Lucide Icon |
+|---|---|---|---|---|
+| 1 | {area} | {what is there now} | {better pattern} | `{icon-name}` |
+
+---
+
+## Icon Audit
+
+Map existing icons in the screen to Lucide equivalents. Flag any that are missing, incorrect, or inconsistent:
+
+| Location | Current Icon | Recommended Lucide Icon | Link |
+|---|---|---|---|
+| {element} | {description or none} | `{icon-name}` | [view](https://lucide.dev/icons/{icon-name}) |
+
+---
+
+## Quick-win Checklist
+
+A prioritised action list the team can start immediately:
+
+- [ ] 🔴 {fix 1}
+- [ ] 🔴 {fix 2}
+- [ ] 🟠 {fix 3}
+- [ ] 🟡 {fix 4}
+- [ ] 🔵 {fix 5}
+
+---
+
+*Generated by Claude Code · heuristic-evaluation skill · Nielsen 10 Heuristics + WCAG 2.2*
+````
+
+---
+
+### 4. Save the report to the repo
+
+The report is a deliverable, not just a chat reply — **always persist it as a file**, in addition to showing it in the response:
+
+- Directory: `docs/heuristic-evaluations/` (create it if it doesn't exist).
+- Filename: `{kebab-case-screen-slug}-{YYYY-MM-DD}.md` — derive the slug from the screen/image name or a short description (e.g., a "Create passkey" onboarding modal → `create-passkey-modal-2026-08-04.md`). If a report for the same slug+date already exists, ask whether to overwrite or version it (`-v2`, etc.) instead of silently clobbering it.
+- Use the Write tool to create the file with the full report content (same content shown in the chat reply).
+- After saving, confirm the saved path back to the user (e.g., "Saved to `docs/heuristic-evaluations/create-passkey-modal-2026-08-04.md`").
+
+---
+
+## Rules
+
+- **Be specific**: name the exact UI element (e.g., "the 'Submit' button in the top-right of the modal"), not vague references.
+- **Be actionable**: every finding must have a concrete recommendation, not just "improve contrast".
+- **Modern references**: cite current design systems (Material Design 3, Apple HIG 2024, Radix, shadcn/ui) or WCAG 2.2 success criteria by number.
+- **Lucide icons**: always link to `https://lucide.dev/icons/{icon-name}` using the exact kebab-case icon name from the Lucide library.
+- **Header**: always render the green header HTML block verbatim — background color `#1a7a4a`.
+- **No hallucination**: if the image is low-resolution or a section is unclear, note it explicitly rather than guessing.
+- **Always save**: every completed evaluation must be written to `docs/heuristic-evaluations/` per step 4 — never leave the report only in the chat response.
+- If **no image is attached**, respond: "Please attach a UI screenshot, wireframe, or mockup to begin the evaluation."
